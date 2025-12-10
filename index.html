@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>张三 | 全栈开发工程师 & AI产品经理</title>
+    <meta name="description" content="张三 - 全栈开发工程师，AI产品经理，前阿里巴巴高级开发工程师，现创业公司CTO。专注于AI赋能、开源贡献和技术创新。">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --bg-page: #0f172a;
+            --bg-surface: #1e293b;
+            --border-subtle: #334155;
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --accent-blue: #3b82f6;
+            --accent-gradient-start: #8b5cf6;
+            --accent-gradient-end: #ec4899;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+        }
+        
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--bg-surface);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-blue);
+            border-radius: 4px;
+        }
+        
+        /* Typing effect */
+        .typing-effect {
+            overflow: hidden;
+            border-right: 3px solid var(--accent-blue);
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--accent-blue) }
+        }
+        
+        /* Glow effects */
+        .glow-on-hover {
+            transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .glow-on-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 24px 4px rgba(139, 92, 246, 0.4);
+        }
+        
+        /* Card hover effects */
+        .card-hover {
+            transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.03);
+            border-color: var(--accent-blue);
+        }
+        
+        /* Skill bar animation */
+        .skill-bar {
+            width: 0%;
+            transition: width 1.5s ease-out;
+        }
+        
+        .skill-bar.animate {
+            animation: fillBar 1.5s ease-out forwards;
+        }
+        
+        @keyframes fillBar {
+            from { width: 0%; }
+            to { width: var(--skill-width); }
+        }
+        
+        /* Parallax effect */
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        /* Loading animation */
+        .loading-dots {
+            display: inline-block;
+        }
+        
+        .loading-dots:after {
+            content: '';
+            animation: loading-dots 2s infinite;
+        }
+        
+        @keyframes loading-dots {
+            0%, 20% { content: ''; }
+            40% { content: '.'; }
+            60% { content: '..'; }
+            80%, 100% { content: '...'; }
+        }
+        
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-gradient-start), var(--accent-gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 300ms ease-in-out;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'page': '#0f172a',
+                        'surface': '#1e293b',
+                        'border-subtle': '#334155',
+                        'text-primary': '#e2e8f0',
+                        'text-secondary': '#94a3b8',
+                        'accent-blue': '#3b82f6',
+                        'accent-gradient-start': '#8b5cf6',
+                        'accent-gradient-end': '#ec4899',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-page text-text-primary">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-border-subtle">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <div class="w-10 h-10 bg-gradient-to-br from-accent-gradient-start to-accent-gradient-end rounded-full flex items-center justify-center">
+                        <span class="text-white font-bold">张</span>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-semibold">张三</h1>
+                        <p class="text-sm text-text-secondary">全栈开发工程师</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="hover:text-accent-blue transition-colors">关于我</a>
+                    <a href="#projects" class="hover:text-accent-blue transition-colors">作品展示</a>
+                    <a href="#skills" class="hover:text-accent-blue transition-colors">技能</a>
+                    <a href="#contact" class="hover:text-accent-blue transition-colors">联系方式</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu md:hidden absolute top-16 left-0 w-full bg-surface border-b border-border-subtle" id="mobile-menu">
+            <div class="px-4 py-6 space-y-4">
+                <a href="#about" class="block hover:text-accent-blue transition-colors">关于我</a>
+                <a href="#projects" class="block hover:text-accent-blue transition-colors">作品展示</a>
+                <a href="#skills" class="block hover:text-accent-blue transition-colors">技能</a>
+                <a href="#contact" class="block hover:text-accent-blue transition-colors">联系方式</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center relative parallax" style="background-image: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), url('https://picsum.photos/1920/1080?random=1');">
+        <div class="text-center px-4 sm:px-6 lg:px-8">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6">
+                <span id="typing-text" class="typing-effect"></span>
+            </h1>
+            <p class="text-lg sm:text-xl md:text-2xl text-text-secondary mb-8 max-w-3xl mx-auto">
+                全栈开发工程师 | AI产品经理
+            </p>
+            <p class="text-base sm:text-lg text-text-secondary mb-12 max-w-4xl mx-auto">
+                前阿里巴巴高级开发工程师，现创业公司CTO · 技术博主 · 开源贡献者 · AI赋能专家
+            </p>
+            <div class="space-x-4 space-y-4 sm:space-y-0">
+                <button class="bg-gradient-to-r from-accent-gradient-start to-accent-gradient-end px-8 py-4 rounded-xl font-semibold glow-on-hover">
+                    查看我的作品
+                </button>
+                <button class="border border-accent-blue text-accent-blue px-8 py-4 rounded-xl font-semibold hover:bg-accent-blue hover:text-white transition-all">
+                    联系我
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-surface/50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-16">
+                关于我
+                <div class="w-24 h-1 bg-gradient-to-r from-accent-gradient-start to-accent-gradient-end mx-auto mt-4 rounded-full"></div>
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-semibold">技术专家 · 创业者 · 布道者</h3>
+                    <p class="text-text-secondary leading-relaxed">
+                        拥有8年全栈开发经验，专注于AI技术应用和产品化落地。曾参与阿里巴巴钉钉、淘宝、支付宝等核心产品开发，现任创业公司CTO，带领15人团队实现年营收500万。
+                    </p>
+                    <p class="text-text-secondary leading-relaxed">
+                        作为开源项目维护者，在GitHub上获得5000+ stars。同时担任技术社区讲师，累计培训5000+学员。致力于通过AI技术提升开发效率，「AI赋能计划」已帮助1000个团队提升开发效率。
+                    </p>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-accent-blue"></i>
+                            <span>《AI时代的产品思维》专栏作者</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-accent-blue"></i>
+                            <span>为20+企业提供AI解决方案落地指导</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-accent-blue"></i>
+                            <span>独立产品：基于AI的零代码开发平台，服务企业客户100+家</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://picsum.photos/600/400?random=3" alt="About Zhang San" class="rounded-2xl shadow-2xl">
+                    <div class="absolute inset-0 bg-gradient-to-br from-accent-gradient-start/20 to-accent-gradient-end/20 rounded-2xl"></div>
+                </div>
+            </div>
+            
+            <!-- Timeline -->
+            <div class="mt-20">
+                <h3 class="text-2xl font-semibold mb-12 text-center">职业历程</h3>
+                <div class="space-y-8">
+                    <div class="flex items-start space-x-6">
+                        <div class="flex-shrink-0 w-4 h-4 bg-accent-blue rounded-full mt-2"></div>
+                        <div class="bg-surface p-6 rounded-xl flex-1 card-hover">
+                            <h4 class="font-semibold text-lg">创业公司 CTO</h4>
+                            <p class="text-text-secondary text-sm mb-2">2022 - 至今</p>
+                            <p class="text-text-secondary">带领15人技术团队，年营收500万。主导AI产品设计和研发。</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-6">
+                        <div class="flex-shrink-0 w-4 h-4 bg-accent-blue rounded-full mt-2"></div>
+                        <div class="bg-surface p-6 rounded-xl flex-1 card-hover">
+                            <h4 class="font-semibold text-lg">阿里巴巴 高级开发工程师</h4>
+                            <p class="text-text-secondary text-sm mb-2">2019 - 2022</p>
+                            <p class="text-text-secondary">参与钉钉、淘宝、支付宝核心功能开发，负责系统架构设计。</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-6">
+                        <div class="flex-shrink-0 w-4 h-4 bg-accent-blue rounded-full mt-2"></div>
+                        <div class="bg-surface p-6 rounded-xl flex-1 card-hover">
+                            <h4 class="font-semibold text-lg">全栈开发工程师</h4>
+                            <p class="text-text-secondary text-sm mb-2">2017 - 2019</p>
+                            <p class="text-text-secondary">专注Web应用开发，掌握前后端全栈技术栈。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-16">
+                作品展示
+                <div class="w-24 h-1 bg-gradient-to-r from-accent-gradient-start to-accent-gradient-end mx-auto mt-4 rounded-full"></div>
+            </h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-surface rounded-xl overflow-hidden card-hover border border-border-subtle">
+                    <div class="relative overflow-hidden">
+                        <img src="https://picsum.photos/400/300?random=2" alt="智能办公助手" class="w-full h-48 object-cover">
+                        <div class="absolute inset-0 bg-accent-blue/20 opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">智能办公助手</h3>
+                        <p class="text-text-secondary mb-4 text-sm leading-relaxed">
+                            基于AI的智能办公平台，提供文档处理、会议管理、项目协作等功能，大幅提升团队工作效率。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-page border border-border-subtle rounded-full text-xs font-mono">React</span>
+                            <span class="px-3 py-1 bg-page border border-border-subtle rounded-full text-xs font-mono">Node.js</span>
+                            <span class="px-3 py-1 bg-page border border-border-subtle rounded-full text-xs font-mono">OpenAI</span>
+                        </div>
+                        <a href="https://officehelper.example.com/" class="text-accent-blue hover:text-accent-gradient-end transition-colors">
+                            <i class="fas fa-external-link-alt mr-2"></i>查看项目
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-surface rounded-xl overflow-hidden card-hover border border-border-subtle">
+                    <div class="relative overflow-hidden">
+                        <img src="https://picsum.photos/400/300?random=4" alt="AI代码生成平台" class="w-full h-48 object-cover">
+                        <div class="absolute inset-0 bg-accent-blue/20 opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">AI代码生成平台</h3>
+                        <p class="text-text-secondary mb-4 text-sm leading-relaxed">
+                            智能代码生成工具，支持多种编程语言，自动生成高质量代码片段，提升开发效率。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-page border border-border-subtle rounded-full text-xs font-mono">Vue.js</span>
+                            <span class="px-3 py-1 bg-page border border-border-subtle rounded-full text-xs font-mono">Python</span>
+                            <span class="px-3 py-1 bg-page border border-border-subtle rounded-full text-xs font-mono">FastAPI</span>
+                        </div>
+                        <a href="https://aicode.example.com/" class="text-accent-blue hover:text-accent-gradient-end transition-colors">
+                            <i class="fas fa-external-link-alt mr-2"></i>查看项目
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-surface rounded-xl overflow-hidden card-hover border border-border-subtle">
+                    <div class="relative overflow-hidden">
+                        <img src="https://picsum.photos/400/300?random=5" alt="数据可视化工具" class="w-full h-48 object-cover">
+                        <div class="absolute inset-0 bg-accent-blue/20 opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">数据可视化工具</h3>
+                        <p class="text-text-secondary mb-4 text-sm leading-relaxed">
+                            企业级数据分析和可视化平台，支持多种图表类型，实时数据展示，智能数据分析。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-page border border-border-subtle rounded-full text-xs font-mono">D3.js</span>
+                            <span class="px-3 py-1 bg-page border border-border-subtle rounded-full text-xs font-mono">TypeScript</span>
+                            <span class="px-3 py-1 bg-page border border-border-subtle rounded-full text-xs font-mono">PostgreSQL</span>
+                        </div>
+                        <a href="https://dataviz.example.com/" class="text-accent-blue hover:text-accent-gradient-end transition-colors">
+                            <i class="fas fa-external-link-alt mr-2"></i>查看项目
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="bg-surface rounded-xl overflow-hidden card-hover border border-border-subtle">
+                    <div class="relative overflow-hidden">
+                        <img src="https://picsum.photos/400/300?random=6" alt="在线学习平台" class="w-full h-48 object-cover">
+                        <div class="absolute inset-0 bg-accent-blue/20 opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">在线学习平台</h3>
+                        <p class="text-text-secondary mb-4 text-sm leading-relaxed">
+                            智能在线教育平台，个性化学习路径，AI推荐课程，实时互动学习体验。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-page border border-border-subtle rounded-full text-xs font-mono">Next.js</span>
+                            <span class="px-3 py-1 bg-page border border-border-subtle rounded-full text-xs font-mono">MongoDB</span>
+                            <span class="px-3 py-1 bg-page border border-border-subtle rounded-full text-xs font-mono">Redis</span>
+                        </div>
+                        <a href="https://learnpro.example.com/" class="text-accent-blue hover:text-accent-gradient-end transition-colors">
+                            <i class="fas fa-external-link-alt mr-2"></i>查看项目
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="bg-surface rounded-xl overflow-hidden card-hover border border-border-subtle">
+                    <div class="relative overflow-hidden">
+                        <img src="https://picsum.photos/400/300?random=7" alt="机器学习实战指南" class="w-full h-48 object-cover">
+                        <div class="absolute inset-0 bg-accent-blue/20 opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">《机器学习实战指南》</h3>
+                        <p class="text-text-secondary mb-4 text-sm leading-relaxed">
+                            深入浅出的机器学习实战指南，包含理论基础、代码实现和项目案例，适合初学者和进阶开发者。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-page border border-border-subtle rounded-full text-xs font-mono">Python</span>
+                            <span class="px-3 py-1 bg-page border border-border-subtle rounded-full text-xs font-mono">TensorFlow</span>
+                            <span class="px-3 py-1 bg-page border border-border-subtle rounded-full text-xs font-mono">Scikit-learn</span>
+                        </div>
+                        <span class="text-accent-blue">
+                            <i class="fas fa-book mr-2"></i>书籍出版中
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="bg-surface rounded-xl overflow-hidden card-hover border border-border-subtle">
+                    <div class="relative overflow-hidden">
+                        <img src="https://picsum.photos/400/300?random=8" alt="持续更新" class="w-full h-48 object-cover">
+                        <div class="absolute inset-0 bg-accent-blue/20 opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">持续更新</h3>
+                        <p class="text-text-secondary mb-4 text-sm leading-relaxed">
+                            更多精彩项目和技术分享正在路上，敬请期待！
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-page border border-border-subtle rounded-full text-xs font-mono">Coming Soon</span>
+                        </div>
+                        <span class="text-text-secondary">
+                            <i class="fas fa-clock mr-2"></i>敬请期待
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 bg-surface/50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-16">
+                技能专长
+                <div class="w-24 h-1 bg-gradient-to-r from-accent-gradient-start to-accent-gradient-end mx-auto mt-4 rounded-full"></div>
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Technical Skills -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-8">技术栈</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-medium">前端开发 (React/Vue/TypeScript)</span>
+                                <span class="text-accent-blue">95%</span>
+                            </div>
+                            <div class="w-full bg-surface rounded-full h-3">
+                                <div class="skill-bar bg-accent-blue h-3 rounded-full" data-skill="95" style="--skill-width: 95%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-medium">后端开发 (Node.js/Python/Go)</span>
+                                <span class="text-accent-blue">90%</span>
+                            </div>
+                            <div class="w-full bg-surface rounded-full h-3">
+                                <div class="skill-bar bg-accent-blue h-3 rounded-full" data-skill="90" style="--skill-width: 90%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-medium">AI/机器学习</span>
+                                <span class="text-accent-blue">88%</span>
+                            </div>
+                            <div class="w-full bg-surface rounded-full h-3">
+                                <div class="skill-bar bg-accent-blue h-3 rounded-full" data-skill="88" style="--skill-width: 88%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-medium">数据库设计 (MySQL/MongoDB)</span>
+                                <span class="text-accent-blue">85%</span>
+                            </div>
+                            <div class="w-full bg-surface rounded-full h-3">
+                                <div class="skill-bar bg-accent-blue h-3 rounded-full" data-skill="85" style="--skill-width: 85%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-medium">云原生/微服务</span>
+                                <span class="text-accent-blue">82%</span>
+                            </div>
+                            <div class="w-full bg-surface rounded-full h-3">
+                                <div class="skill-bar bg-accent-blue h-3 rounded-full" data-skill="82" style="--skill-width: 82%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Soft Skills -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-8">软技能</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-medium">团队管理</span>
+                                <span class="text-accent-blue">92%</span>
+                            </div>
+                            <div class="w-full bg-surface rounded-full h-3">
+                                <div class="skill-bar bg-accent-blue h-3 rounded-full" data-skill="92" style="--skill-width: 92%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-medium">产品设计</span>
+                                <span class="text-accent-blue">88%</span>
+                            </div>
+                            <div class="w-full bg-surface rounded-full h-3">
+                                <div class="skill-bar bg-accent-blue h-3 rounded-full" data-skill="88" style="--skill-width: 88%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-medium">技术演讲</span>
+                                <span class="text-accent-blue">90%</span>
+                            </div>
+                            <div class="w-full bg-surface rounded-full h-3">
+                                <div class="skill-bar bg-accent-blue h-3 rounded-full" data-skill="90" style="--skill-width: 90%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-medium">商业思维</span>
+                                <span class="text-accent-blue">85%</span>
+                            </div>
+                            <div class="w-full bg-surface rounded-full h-3">
+                                <div class="skill-bar bg-accent-blue h-3 rounded-full" data-skill="85" style="--skill-width: 85%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-medium">项目管理</span>
+                                <span class="text-accent-blue">87%</span>
+                            </div>
+                            <div class="w-full bg-surface rounded-full h-3">
+                                <div class="skill-bar bg-accent-blue h-3 rounded-full" data-skill="87" style="--skill-width: 87%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Achievements -->
+            <div class="mt-20">
+                <h3 class="text-2xl font-semibold mb-8 text-center">成就数据</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <div class="text-3xl md:text-4xl font-bold gradient-text mb-2">5000+</div>
+                        <div class="text-text-secondary">GitHub Stars</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl md:text-4xl font-bold gradient-text mb-2">5000+</div>
+                        <div class="text-text-secondary">培训学员</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl md:text-4xl font-bold gradient-text mb-2">20+</div>
+                        <div class="text-text-secondary">企业客户</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl md:text-4xl font-bold gradient-text mb-2">1000+</div>
+                        <div class="text-text-secondary">AI赋能团队</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-2xl md:text-3xl font-bold mb-12">关注我的社交平台</h2>
+            <div class="flex flex-wrap justify-center gap-6 md:gap-8">
+                <a href="#" class="group">
+                    <div class="w-16 h-16 bg-surface rounded-full flex items-center justify-center group-hover:bg-accent-blue transition-all duration-300 glow-on-hover">
+                        <i class="fab fa-weixin text-2xl text-text-secondary group-hover:text-white"></i>
+                    </div>
+                    <p class="text-sm text-text-secondary mt-2 group-hover:text-accent-blue transition-colors">公众号</p>
+                </a>
+                <a href="https://abc123zVOHr" class="group">
+                    <div class="w-16 h-16 bg-surface rounded-full flex items-center justify-center group-hover:bg-accent-blue transition-all duration-300 glow-on-hover">
+                        <i class="fab fa-weibo text-2xl text-text-secondary group-hover:text-white"></i>
+                    </div>
+                    <p class="text-sm text-text-secondary mt-2 group-hover:text-accent-blue transition-colors">即刻</p>
+                </a>
+                <a href="https://space.123456789" class="group">
+                    <div class="w-16 h-16 bg-surface rounded-full flex items-center justify-center group-hover:bg-accent-blue transition-all duration-300 glow-on-hover">
+                        <i class="fab fa-bilibili text-2xl text-text-secondary group-hover:text-white"></i>
+                    </div>
+                    <p class="text-sm text-text-secondary mt-2 group-hover:text-accent-blue transition-colors">Bilibili</p>
+                </a>
+                <a href="javascript:void(0)" onclick="showWeChat()" class="group">
+                    <div class="w-16 h-16 bg-surface rounded-full flex items-center justify-center group-hover:bg-accent-blue transition-all duration-300 glow-on-hover">
+                        <i class="fab fa-weixin text-2xl text-text-secondary group-hover:text-white"></i>
+                    </div>
+                    <p class="text-sm text-text-secondary mt-2 group-hover:text-accent-blue transition-colors">微信</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 bg-surface/50">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-16">
+                联系我
+                <div class="w-24 h-1 bg-gradient-to-r from-accent-gradient-start to-accent-gradient-end mx-auto mt-4 rounded-full"></div>
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="bg-surface p-8 rounded-2xl">
+                    <h3 class="text-xl font-semibold mb-6">发送消息</h3>
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">姓名</label>
+                            <input type="text" required class="w-full px-4 py-3 bg-page border border-border-subtle rounded-xl focus:border-accent-blue focus:outline-none transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">邮箱</label>
+                            <input type="email" required class="w-full px-4 py-3 bg-page border border-border-subtle rounded-xl focus:border-accent-blue focus:outline-none transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">主题</label>
+                            <input type="text" required class="w-full px-4 py-3 bg-page border border-border-subtle rounded-xl focus:border-accent-blue focus:outline-none transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">消息</label>
+                            <textarea rows="4" required class="w-full px-4 py-3 bg-page border border-border-subtle rounded-xl focus:border-accent-blue focus:outline-none transition-colors resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-accent-gradient-start to-accent-gradient-end py-3 rounded-xl font-semibold glow-on-hover">
+                            发送消息
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-6">联系方式</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-surface rounded-full flex items-center justify-center">
+                                    <i class="fas fa-envelope text-accent-blue"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium">邮箱</p>
+                                    <p class="text-text-secondary">zhangsan@example.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-surface rounded-full flex items-center justify-center">
+                                    <i class="fas fa-phone text-accent-blue"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium">电话</p>
+                                    <p class="text-text-secondary">+86 138-0000-0000</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-surface rounded-full flex items-center justify-center">
+                                    <i class="fas fa-map-marker-alt text-accent-blue"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium">位置</p>
+                                    <p class="text-text-secondary">中国·杭州</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">业务咨询</h3>
+                        <div class="space-y-3 text-text-secondary">
+                            <p>• AI产品咨询与落地指导</p>
+                            <p>• 技术架构设计与优化</p>
+                            <p>• 团队技术培训</p>
+                            <p>• 创业技术顾问</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-surface border-t border-border-subtle py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-accent-gradient-start to-accent-gradient-end rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold">张</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">张三</h4>
+                            <p class="text-sm text-text-secondary">全栈开发工程师</p>
+                        </div>
+                    </div>
+                    <p class="text-text-secondary text-sm leading-relaxed">
+                        专注于AI赋能、开源贡献和技术创新，致力于用技术改变世界。
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">快速链接</h4>
+                    <div class="space-y-2">
+                        <a href="#about" class="block text-text-secondary hover:text-accent-blue transition-colors">关于我</a>
+                        <a href="#projects" class="block text-text-secondary hover:text-accent-blue transition-colors">作品展示</a>
+                        <a href="#skills" class="block text-text-secondary hover:text-accent-blue transition-colors">技能</a>
+                        <a href="#contact" class="block text-text-secondary hover:text-accent-blue transition-colors">联系方式</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">版权信息</h4>
+                    <p class="text-text-secondary text-sm">
+                        © 2025 张三. 保留所有权利.
+                    </p>
+                    <p class="text-text-secondary text-sm mt-2">
+                        Built with ❤️ by MiniMax Agent
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WeChat Modal -->
+    <div id="wechat-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+        <div class="bg-surface p-8 rounded-2xl max-w-sm mx-4">
+            <div class="text-center">
+                <div class="w-48 h-48 bg-page rounded-xl mx-auto mb-4 flex items-center justify-center">
+                    <i class="fab fa-weixin text-6xl text-accent-blue"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">微信号：zhangsan2024</h3>
+                <p class="text-text-secondary text-sm mb-6">扫码或搜索微信号添加好友</p>
+                <button onclick="closeWeChat()" class="bg-gradient-to-r from-accent-gradient-start to-accent-gradient-end px-6 py-2 rounded-xl">
+                    关闭
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="fixed inset-0 bg-page flex items-center justify-center z-50">
+        <div class="text-center">
+            <div class="w-16 h-16 border-4 border-border-subtle border-t-accent-blue rounded-full animate-spin mx-auto mb-4"></div>
+            <p class="text-text-secondary loading-dots">加载中</p>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const loadingScreen = document.getElementById('loading-screen');
+        const typingText = document.getElementById('typing-text');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const contactForm = document.getElementById('contact-form');
+        const skillBars = document.querySelectorAll('.skill-bar');
+
+        // Loading screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                loadingScreen.style.opacity = '0';
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                }, 500);
+            }, 1000);
+        });
+
+        // Typing effect
+        const text = '张三';
+        let index = 0;
+        
+        function typeText() {
+            if (index < text.length) {
+                typingText.textContent += text.charAt(index);
+                index++;
+                setTimeout(typeText, 300);
+            } else {
+                setTimeout(() => {
+                    typingText.style.borderRight = 'none';
+                }, 1000);
+            }
+        }
+        
+        // Start typing effect after page load
+        setTimeout(typeText, 1500);
+
+        // Mobile menu toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+        });
+
+        // Close mobile menu when clicking on links
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animate skill bars when they come into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, { threshold: 0.5 });
+
+        skillBars.forEach(bar => observer.observe(bar));
+
+        // Contact form submission
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.textContent = '发送中...';
+            submitBtn.disabled = true;
+            
+            // Simulate form submission
+            setTimeout(() => {
+                submitBtn.textContent = '发送成功！';
+                submitBtn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+                
+                setTimeout(() => {
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                    submitBtn.style.background = '';
+                    contactForm.reset();
+                }, 2000);
+            }, 1500);
+        });
+
+        // WeChat modal functions
+        function showWeChat() {
+            document.getElementById('wechat-modal').classList.remove('hidden');
+            document.getElementById('wechat-modal').classList.add('flex');
+        }
+
+        function closeWeChat() {
+            document.getElementById('wechat-modal').classList.add('hidden');
+            document.getElementById('wechat-modal').classList.remove('flex');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('wechat-modal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('wechat-modal')) {
+                closeWeChat();
+            }
+        });
+
+        // Parallax effect (disabled on mobile for performance)
+        if (window.innerWidth > 768) {
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const parallax = document.querySelector('.parallax');
+                if (parallax) {
+                    parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+                }
+            });
+        }
+
+        // Add scroll-to-top functionality
+        let lastScrollTop = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 500) {
+                if (currentScroll > lastScrollTop) {
+                    // Scrolling down
+                    document.querySelector('nav').style.transform = 'translateY(-100%)';
+                } else {
+                    // Scrolling up
+                    document.querySelector('nav').style.transform = 'translateY(0)';
+                }
+            } else {
+                document.querySelector('nav').style.transform = 'translateY(0)';
+            }
+            
+            lastScrollTop = currentScroll;
+        });
+
+        // Add fade-in animation for sections
+        const fadeElements = document.querySelectorAll('section');
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        fadeElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            fadeObserver.observe(el);
+        });
+    </script>
+</body>
+</html>
